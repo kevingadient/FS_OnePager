@@ -17,7 +17,9 @@ window.TRANSLATIONS = {
             "cta_services": "↗ Was ich mache"
         },
         "footer": {
-            "text": "&copy; 2027 Flowlogic GmbH • Web Development & Salesforce"
+            "text": "&copy; 2027 Flowlogic GmbH • Web Development & Salesforce",
+            "impressum": "Impressum",
+            "privacy": "Datenschutz"
         },
         "services": {
             "title": "So kann ich dir helfen",
@@ -123,7 +125,9 @@ window.TRANSLATIONS = {
             "cta_services": "↗ What I do"
         },
         "footer": {
-            "text": "&copy; 2027 Flowlogic GmbH • Web Development & Salesforce"
+            "text": "&copy; 2027 Flowlogic GmbH • Web Development & Salesforce",
+            "impressum": "Imprint",
+            "privacy": "Privacy Policy"
         },
         "services": {
             "title": "How I can help you",

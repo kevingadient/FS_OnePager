@@ -1393,6 +1393,99 @@ footer {
     color: var(--text-secondary);
 }
 
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    transition: var(--transition-smooth);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+}
+
+.footer-links a:hover,
+.footer-links a.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+}
+
+/* Legal Subsites (Impressum & Privacy) */
+html[lang="de"] [data-lang-content="en"],
+html[lang="en"] [data-lang-content="de"] {
+    display: none;
+}
+
+.legal-page {
+    min-height: calc(100vh - 100px);
+    padding: 160px 0 120px;
+    position: relative;
+    z-index: 2;
+}
+
+.legal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    padding: 56px 48px;
+    max-width: 860px;
+    box-shadow: var(--shadow-soft);
+}
+
+.legal-card h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin: 36px 0 12px;
+    line-height: 1.2;
+}
+
+.legal-card h2:first-child {
+    margin-top: 0;
+}
+
+.legal-card p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+
+.legal-card a {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-card code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    background: var(--bg-secondary);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .legal-card {
+        padding: 36px 24px;
+    }
+}
+
 /* Scroll Animations */
 .animate-on-scroll {
     opacity: 0;
