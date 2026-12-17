@@ -528,7 +528,9 @@ async function openPageInspection(pageId, e = null) {
             const pdfJsDoc = await loadingTask.promise;
             const page = await pdfJsDoc.getPage(pageObj.pageIndex + 1);
 
-            const viewport = page.getViewport({ scale: 1.2, rotation: pageObj.rotation });
+            const intrinsicRot = page.rotate || 0;
+            const totalRot = (intrinsicRot + pageObj.rotation) % 360;
+            const viewport = page.getViewport({ scale: 1.2, rotation: totalRot });
             canvas.width = viewport.width;
             canvas.height = viewport.height;
 
@@ -551,24 +553,28 @@ async function openPageInspection(pageId, e = null) {
         hideLoading();
     }
 
-    // Synchronize overlay to exact displayed element dimensions
-    const displayEl = canvas.style.display !== 'none' ? canvas : img;
-    const dispRect = displayEl.getBoundingClientRect();
-    const actualWidth = dispRect.width || displayEl.clientWidth || modalPageDimensions.width;
-    const actualHeight = dispRect.height || displayEl.clientHeight || modalPageDimensions.height;
-
-    modalPageDimensions.renderedWidth = actualWidth;
-    modalPageDimensions.renderedHeight = actualHeight;
-
+    // Clear any stale inline overlay dimensions so CSS (inset: 0; width/height: 100%)
+    // matches the exact rendered canvas/image box once visible
     if (overlay) {
-        overlay.style.width = actualWidth + 'px';
-        overlay.style.height = actualHeight + 'px';
+        overlay.style.width = '';
+        overlay.style.height = '';
     }
 
-    renderOverlayAnnotations();
+    // Show modal BEFORE measuring rendered dimensions so getBoundingClientRect() is non-zero
+    previewModal.style.display = 'flex';
     updatePreviewAnnotationCount();
 
-    previewModal.style.display = 'flex';
+    requestAnimationFrame(() => {
+        const displayEl = canvas.style.display !== 'none' ? canvas : img;
+        const dispRect = displayEl.getBoundingClientRect();
+        const actualWidth = dispRect.width || displayEl.clientWidth || modalPageDimensions.width;
+        const actualHeight = dispRect.height || displayEl.clientHeight || modalPageDimensions.height;
+
+        modalPageDimensions.renderedWidth = actualWidth;
+        modalPageDimensions.renderedHeight = actualHeight;
+
+        renderOverlayAnnotations();
+    });
 }
 
 function updatePreviewAnnotationCount() {
@@ -653,15 +659,17 @@ async function downloadMergedPDF() {
             const [copiedPage] = await mergedPdf.copyPages(srcDoc, [pageItem.pageIndex]);
 
             // Apply rotation angle if modified
+            const existingRotation = copiedPage.getRotation().angle || 0;
             if (pageItem.rotation) {
-                const existingRotation = copiedPage.getRotation().angle || 0;
                 copiedPage.setRotation(PDFLib.degrees((existingRotation + pageItem.rotation) % 360));
             }
 
             // Burn/Embed any placed signatures, text, and dates onto this page
+            // Use total effective page rotation (intrinsic + user rotation) so PDF coords match preview
+            const totalPageRotation = copiedPage.getRotation().angle || 0;
             const annotations = pageAnnotations[pageItem.id] || [];
             if (annotations.length > 0) {
-                await burnAnnotationsOntoPage(mergedPdf, copiedPage, annotations, pageItem.rotation || 0);
+                await burnAnnotationsOntoPage(mergedPdf, copiedPage, annotations, totalPageRotation);
             }
 
             mergedPdf.addPage(copiedPage);
@@ -1141,7 +1149,7 @@ function handleSignatureFileUpload(e) {
 }
 
 // --- Confirm & Apply Signature ---
-function useCurrentSignature() {
+async function useCurrentSignature() {
     let sigUrl = null;
 
     if (activeSignatureData) {
@@ -1176,8 +1184,8 @@ function useCurrentSignature() {
         });
         showToast('Signature placed! Drag or resize to adjust.', 'success');
     } else if (pdfPages.length > 0) {
-        openPageInspection(pdfPages[0].id);
-        setTimeout(() => {
+        await openPageInspection(pdfPages[0].id);
+        requestAnimationFrame(() => {
             addAnnotationToPage(pdfPages[0].id, {
                 type: 'sig',
                 content: sigUrl,
@@ -1187,7 +1195,7 @@ function useCurrentSignature() {
                 height: 60
             });
             showToast('Signature placed! Drag or resize to adjust.', 'success');
-        }, 200);
+        });
     }
 }
 
@@ -1382,7 +1390,7 @@ function createAnnotationElement(item) {
 
     if (item.type === 'sig') {
         el.innerHTML = `
-            <img src="${item.content}" alt="Signature">
+            <img src="${item.content}" alt="Signature" draggable="false">
             <button class="handle-del" title="Delete signature" onclick="deleteAnnotation('${item.id}', event)">&times;</button>
             <div class="annotation-handle handle-se" title="Resize"></div>
         `;
@@ -1477,6 +1485,7 @@ function attachDragAndResize(element, item) {
         }
 
         if (e.target.classList.contains('handle-se')) {
+            e.preventDefault();
             isResizing = true;
             startX = e.clientX;
             startY = e.clientY;
@@ -1488,6 +1497,7 @@ function attachDragAndResize(element, item) {
         }
 
         // Dragging initiated from element body, border, or dedicated drag-handle-bar
+        e.preventDefault();
         isDragging = true;
         startX = e.clientX;
         startY = e.clientY;
@@ -1543,7 +1553,13 @@ function attachDragAndResize(element, item) {
 
 // --- PDF-Lib Vector/Bitmap Burning of Annotations ---
 async function burnAnnotationsOntoPage(pdfDoc, page, annotations, pageRotation = 0) {
-    const { width: pdfWidth, height: pdfHeight } = page.getSize();
+    const cropBox = page.getCropBox ? page.getCropBox() : null;
+    const mediaBox = page.getMediaBox ? page.getMediaBox() : null;
+    const box = (cropBox && cropBox.width > 0 && cropBox.height > 0) ? cropBox : mediaBox;
+    const pdfX0 = box ? box.x : 0;
+    const pdfY0 = box ? box.y : 0;
+    const pdfWidth = box ? box.width : page.getSize().width;
+    const pdfHeight = box ? box.height : page.getSize().height;
     const standardFont = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
 
     // Normalize rotation angle to 0, 90, 180, or 270 degrees
@@ -1566,37 +1582,35 @@ async function burnAnnotationsOntoPage(pdfDoc, page, annotations, pageRotation =
             normH = ann.height / previewH;
         }
 
-        // Map visual top-left coordinates to PDF coordinates
-        // When page is rotated, pdf-lib's draw operations are evaluated in the page's original coordinate system
+        // Map visual top-left normalized coordinates to PDF page coordinate space (origin bottom-left)
+        // pdf-lib rotates draw operations counter-clockwise around the (x, y) bottom-left anchor
         let mappedX = 0, mappedY = 0, mappedW = 0, mappedH = 0;
         let drawRotation = 0;
 
         if (rot === 0) {
-            // Unrotated: visual matches original coordinate system
             mappedW = normW * pdfWidth;
             mappedH = normH * pdfHeight;
-            mappedX = normX * pdfWidth;
-            mappedY = pdfHeight - (normY * pdfHeight) - mappedH;
+            mappedX = pdfX0 + normX * pdfWidth;
+            mappedY = pdfY0 + pdfHeight - (normY * pdfHeight) - mappedH;
             drawRotation = 0;
         } else if (rot === 90) {
-            // Visual width corresponds to PDF height, visual height to PDF width
             mappedW = normW * pdfHeight;
             mappedH = normH * pdfWidth;
-            mappedX = normY * pdfWidth;
-            mappedY = normX * pdfHeight;
-            drawRotation = -90;
+            mappedX = pdfX0 + (normY + normH) * pdfWidth;
+            mappedY = pdfY0 + normX * pdfHeight;
+            drawRotation = 90;
         } else if (rot === 180) {
             mappedW = normW * pdfWidth;
             mappedH = normH * pdfHeight;
-            mappedX = pdfWidth - (normX * pdfWidth) - mappedW;
-            mappedY = normY * pdfHeight;
+            mappedX = pdfX0 + (1 - normX) * pdfWidth;
+            mappedY = pdfY0 + (normY + normH) * pdfHeight;
             drawRotation = 180;
         } else if (rot === 270) {
             mappedW = normW * pdfHeight;
             mappedH = normH * pdfWidth;
-            mappedX = pdfWidth - (normY * pdfWidth) - mappedH;
-            mappedY = pdfHeight - (normX * pdfHeight) - mappedW;
-            drawRotation = 90;
+            mappedX = pdfX0 + (1 - normY - normH) * pdfWidth;
+            mappedY = pdfY0 + (1 - normX) * pdfHeight;
+            drawRotation = -90;
         }
 
         if (ann.type === 'sig' && ann.content) {
