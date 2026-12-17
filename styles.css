@@ -17,7 +17,7 @@
     --text-muted: #9E9A8F;         /* Subtle accent grey */
     --text-light: #F7F4EB;         /* Off-white text on dark cards */
     --text-accent: #1C355E;        /* Royal blue accent text */
-    --accent-gold: #C59B27;        /* Soft editorial gold */
+    --accent-gold: #60A5FA;        /* Soft editorial light blue */
     --accent-blue: #2563EB;        /* Vivid blue accent */
     
     --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
@@ -61,7 +61,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ambient Slow Floating Editorial Gold Background Orbs (Strictly Behind All Content) */
+/* Ambient Slow Floating Editorial Light Blue Background Orbs (Strictly Behind All Content) */
 .ambient-background {
     position: fixed;
     inset: 0;
@@ -83,7 +83,7 @@ body {
     height: 650px;
     top: -120px;
     right: -80px;
-    background: radial-gradient(circle, #C59B27 0%, #D4AF37 55%, transparent 80%);
+    background: radial-gradient(circle, #60A5FA 0%, #93C5FD 55%, transparent 80%);
     animation: floatOrb1 16s ease-in-out infinite alternate;
 }
 
@@ -92,7 +92,7 @@ body {
     height: 750px;
     top: 32%;
     left: -180px;
-    background: radial-gradient(circle, #E5C158 0%, #B8860B 55%, transparent 80%);
+    background: radial-gradient(circle, #7DD3FC 0%, #38BDF8 55%, transparent 80%);
     animation: floatOrb2 22s ease-in-out infinite alternate;
 }
 
@@ -101,7 +101,7 @@ body {
     height: 600px;
     bottom: -80px;
     right: 8%;
-    background: radial-gradient(circle, #D4AF37 0%, #C59B27 65%, transparent 80%);
+    background: radial-gradient(circle, #93C5FD 0%, #60A5FA 65%, transparent 80%);
     opacity: 0.32;
     animation: floatOrb3 19s ease-in-out infinite alternate;
 }
@@ -241,7 +241,7 @@ body {
     height: 600px;
     top: -100px;
     right: -100px;
-    background: linear-gradient(135deg, #EFECE1, #C59B27);
+    background: linear-gradient(135deg, #EFECE1, #93C5FD);
 }
 
 .shape-2 {
@@ -717,6 +717,7 @@ nav {
     width: 32px;
     height: 32px;
     object-fit: contain;
+    filter: hue-rotate(165deg) saturate(1.15) brightness(1.05);
     transition: filter 0.4s ease;
 }
 
