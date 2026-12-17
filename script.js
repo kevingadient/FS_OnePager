@@ -1,3 +1,7 @@
+const SCRIPT_BASE_URL = document.currentScript
+    ? new URL('.', document.currentScript.src)
+    : new URL('.', window.location.href);
+
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Menu Logic
     const hamburger = document.querySelector('.hamburger');
@@ -67,28 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const interactiveSelectors = 'a, button, .service-card, .project-card, .blog-card, .skill-item, .sf-logo, .lang-btn';
     addCursorHover(document.querySelectorAll(interactiveSelectors));
 
-    // 3. Inject Shutter-Blinds Overlay
-    const injectShutterOverlay = (card) => {
-        if (card.querySelector('.shutter-overlay')) return;
-        const overlay = document.createElement('div');
-        overlay.className = 'shutter-overlay';
-        for (let i = 0; i < 8; i++) {
-            const stripe = document.createElement('div');
-            stripe.className = 'shutter-stripe';
-            overlay.appendChild(stripe);
-        }
-        card.appendChild(overlay);
-    };
-
-    document.querySelectorAll('.sf-logo').forEach(injectShutterOverlay);
-
-    // 4. Parallax Scrolling Engine (Scroll-Driven Multi-Layer Motion)
+    // 3. Parallax Scrolling Engine (Scroll-Driven Multi-Layer Motion)
     const parallaxElements = document.querySelectorAll('[data-parallax-speed]');
-    const progressIndicator = document.querySelector('.progress-indicator::after');
-    const progressNumber = document.querySelector('.progress-number');
     const sections = document.querySelectorAll('.parallax-section');
-
-    const sectionIds = ['home', 'services', 'projects', 'skills', 'blog', 'contact'];
 
     const updateParallax = () => {
         const scrolled = window.pageYOffset;
@@ -114,24 +99,24 @@ document.addEventListener('DOMContentLoaded', () => {
             progressFill.style.setProperty('--progress-height', `${scrollPercent}%`);
         }
 
-        // Active Section ScrollSpy
-        let currentSectionIdx = 0;
-        sections.forEach((sec, idx) => {
-            const top = sec.offsetTop - 200;
-            const height = sec.offsetHeight;
-            if (scrolled >= top && scrolled < top + height) {
-                currentSectionIdx = idx;
-            }
-        });
+        // Active Section ScrollSpy (only on pages with parallax sections)
+        if (sections.length > 0) {
+            let currentSectionIdx = 0;
+            sections.forEach((sec, idx) => {
+                const top = sec.offsetTop - 200;
+                const height = sec.offsetHeight;
+                if (scrolled >= top && scrolled < top + height) {
+                    currentSectionIdx = idx;
+                }
+            });
 
-        const activeId = sectionIds[currentSectionIdx] || 'home';
-        document.querySelectorAll('.nav-links a').forEach(a => {
-            const href = a.getAttribute('href');
-            a.classList.toggle('active', href === `#${activeId}`);
-        });
-
-        if (progressNumber) {
-            progressNumber.textContent = `0${currentSectionIdx + 1} / 06`;
+            const activeId = sections[currentSectionIdx]?.id || 'home';
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    a.classList.toggle('active', href === `#${activeId}`);
+                }
+            });
         }
     };
 
@@ -152,18 +137,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const currentLang = localStorage.getItem('lang') || getBrowserLang();
 
+    const applyTranslations = (lang, translations) => {
+        window.activeTranslations = translations;
+        updateContent(translations);
+        updateActiveLang(lang);
+        document.documentElement.lang = lang;
+        localStorage.setItem('lang', lang);
+    };
+
     const loadTranslations = async (lang) => {
+        // Avoid file:// CORS errors when opening HTML files directly from disk
+        if (window.location.protocol === 'file:' && window.TRANSLATIONS && window.TRANSLATIONS[lang]) {
+            applyTranslations(lang, window.TRANSLATIONS[lang]);
+            return;
+        }
+
         try {
-            const response = await fetch(`locales/${lang}.json`);
+            const response = await fetch(new URL(`locales/${lang}.json`, SCRIPT_BASE_URL));
             if (!response.ok) throw new Error('Translation file not found');
             const translations = await response.json();
-            window.activeTranslations = translations;
-            updateContent(translations);
-            updateActiveLang(lang);
-            document.documentElement.lang = lang;
-            localStorage.setItem('lang', lang);
+            applyTranslations(lang, translations);
         } catch (error) {
-            console.error('Error loading translations:', error);
+            if (window.TRANSLATIONS && window.TRANSLATIONS[lang]) {
+                applyTranslations(lang, window.TRANSLATIONS[lang]);
+            } else {
+                console.error('Error loading translations:', error);
+            }
         }
     };
 

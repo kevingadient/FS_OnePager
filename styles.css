@@ -202,15 +202,6 @@ body {
     transition: height 0.1s linear;
 }
 
-.progress-number {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    writing-mode: vertical-rl;
-    letter-spacing: 0.1em;
-}
-
 @media (max-width: 1024px) {
     .parallax-progress-bar {
         display: none;
@@ -282,14 +273,6 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: 24px;
-}
-
-.editorial-counter {
-    font-weight: 700;
-    color: var(--text-primary);
-    padding: 4px 10px;
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-pill);
 }
 
 .editorial-category {
@@ -557,10 +540,23 @@ nav {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: opacity 0.55s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.sf-logo:hover img {
+.sf-logo img.portrait-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sf-logo:hover img.portrait-default {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+.sf-logo:hover img.portrait-hover {
+    opacity: 1;
     transform: scale(1.06);
 }
 
@@ -684,11 +680,12 @@ nav {
 
 .service-card-meta {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     margin-bottom: 32px;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
     transition: color 0.4s ease;
 }
@@ -696,21 +693,6 @@ nav {
 .service-card:hover .service-card-meta,
 .project-card:hover .service-card-meta {
     color: rgba(247, 244, 235, 0.7);
-}
-
-.service-card-num {
-    font-weight: 700;
-    color: var(--text-primary);
-    padding: 4px 10px;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-pill);
-    transition: color 0.4s ease, border-color 0.4s ease;
-}
-
-.service-card:hover .service-card-num,
-.project-card:hover .service-card-num {
-    color: var(--text-light);
-    border-color: rgba(255, 255, 255, 0.3);
 }
 
 .service-icon, .project-icon {
@@ -773,7 +755,8 @@ nav {
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--text-primary);
-    display: flex;
+    text-decoration: none;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     text-transform: uppercase;
@@ -947,6 +930,14 @@ nav {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid var(--border-light);
+}
+
+.blog-subsite {
+    min-height: calc(100vh - 100px);
+    padding: 160px 0 120px;
+    border-top: none;
+    position: relative;
+    z-index: 2;
 }
 
 .blog-grid {
@@ -1204,6 +1195,7 @@ nav {
 
 .contact-form input[type="text"],
 .contact-form input[type="email"],
+.contact-form input[type="tel"],
 .contact-form input[type="number"],
 .contact-form textarea {
     width: 100%;

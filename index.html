@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/FlowLogic.png">
-    <title>Flowlogic | Salesforce Architecture | CRM Beratung & Entwicklung</title>
+    <title>Flowlogic | Web Development & Salesforce | Landingpages, Websites & CRM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -23,7 +25,6 @@
     <!-- Side Editorial Parallax Progress Bar -->
     <div class="parallax-progress-bar">
         <div class="progress-indicator"></div>
-        <div class="progress-number">01 / 06</div>
     </div>
 
     <!-- Header & Navigation -->
@@ -35,7 +36,7 @@
                 <li><a href="#services" data-i18n="nav.services">Services</a></li>
                 <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                 <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-                <li><a href="#blog" data-i18n="nav.blog">Blog</a></li>
+                <li><a href="blog/index.html" data-i18n="nav.blog">Blog</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
             <div class="lang-switcher">
@@ -50,22 +51,23 @@
         </nav>
     </header>
 
-    <!-- SECTION 1: HERO -->
+    <!-- HERO -->
     <section id="home" class="hero parallax-section">
         <div class="parallax-bg-shape shape-1" data-parallax-speed="-0.15"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text" data-parallax-speed="0.05">
                     <div class="editorial-meta">
-                        <span class="editorial-counter">01</span>
-                        <span class="editorial-category">Profile / Salesforce Architecture</span>
-                        <span class="editorial-year">2025</span>
+                        <span class="editorial-category">Profile / Web Development &amp; Salesforce</span>
+                        <span class="editorial-year">2027</span>
                     </div>
-                    <h1 data-i18n="hero.title">Salesforce für dein Service-Team</h1>
-                    <div class="subtitle" data-i18n="hero.subtitle">CRM-Lösungen, die dein Service-Team zum Fliegen bringen</div>
+                    <h1 data-i18n="hero.title">Websites &amp; Landingpages für dein Business</h1>
+                    <div class="subtitle" data-i18n="hero.subtitle">Massgeschneiderte Webentwicklung – und nahtlose
+                        Salesforce-CRM-Lösungen</div>
                     <p data-i18n="hero.text">Hi 👋 <br />
-                        Ich bin Kevin und helfe dabei, mit Salesforce richtig durchzustarten. Vergiss komplizierte
-                        Prozesse. Denn ich sorge dafür, dass dein CRM funktioniert und deine Kunden den Service lieben.
+                        Ich bin Kevin und baue schnelle, moderne Websites und Landingpages, die Besucher zu Kunden
+                        machen. Du brauchst dazu noch ein starkes CRM? Mit meiner langjährigen Salesforce-Erfahrung
+                        verbinde ich deine Website direkt mit sauberen Prozessen im Hintergrund.
                     </p>
                     <div class="cta-buttons">
                         <a href="#contact" class="btn btn-primary" data-i18n="hero.cta_talk">↳ Lass mal reden</a>
@@ -74,135 +76,139 @@
                 </div>
                 <div class="hero-visual" data-parallax-speed="-0.12">
                     <div class="sf-logo">
-                        <img src="images/Boat.jpeg" alt="Kevin - Salesforce Solution Architect" loading="lazy" />
+                        <img src="images/Boat.jpeg" alt="Kevin - Web & Salesforce Developer" class="portrait-default"
+                            loading="lazy" />
+                        <img src="images/me.jpg" alt="Kevin - Web & Salesforce Developer" class="portrait-hover"
+                            loading="lazy" />
                     </div>
-                    <div class="hero-floating-tag" data-parallax-speed="0.2">Salesforce Architect</div>
+                    <div class="hero-floating-tag" data-parallax-speed="0.2">Web Dev &amp; Salesforce</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: SERVICES -->
+    <!-- SERVICES -->
     <section id="services" class="services parallax-section">
         <div class="parallax-bg-shape shape-2" data-parallax-speed="0.1"></div>
         <div class="container">
             <div class="section-header-editorial" data-parallax-speed="0.06">
                 <div class="editorial-meta">
-                    <span class="editorial-counter">02</span>
                     <span class="editorial-category">Profile / Services</span>
-                    <span class="editorial-year">2025</span>
+                    <span class="editorial-year">2027</span>
                 </div>
                 <h2 class="section-title" data-i18n="services.title">So kann ich dir helfen</h2>
             </div>
             <div class="services-grid">
                 <div class="service-card animate-on-scroll">
                     <div class="service-card-meta">
-                        <span class="service-card-num">01</span>
-                        <span>SOLUTIONS</span>
-                    </div>
-                    <div class="service-icon"><img src="images/rocket-gold.png" alt="🚀"></div>
-                    <h3 data-i18n="services.card1_title">Salesforce Setup</h3>
-                    <p data-i18n="services.card1_text">Dein Salesforce startklar machen. Perfekt abgestimmt auf deine Bedürfnisse, ohne unnötigen Schnickschnack.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
-                </div>
-                <div class="service-card animate-on-scroll">
-                    <div class="service-card-meta">
-                        <span class="service-card-num">02</span>
-                        <span>CUSTOM CODE</span>
-                    </div>
-                    <div class="service-icon"><img src="images/lightning-gear.png" alt="⚡"></div>
-                    <h3 data-i18n="services.card2_title">Massgeschneiderte Features</h3>
-                    <p data-i18n="services.card2_text">Brauchst du etwas Spezielles? Ich baue dir Custom Apps und Funktionen, die genau das machen, was dein Team braucht.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
-                </div>
-                <div class="service-card animate-on-scroll">
-                    <div class="service-card-meta">
-                        <span class="service-card-num">03</span>
-                        <span>MIGRATION</span>
-                    </div>
-                    <div class="service-icon"><img src="images/box-gold.png" alt="📦"></div>
-                    <h3 data-i18n="services.card3_title">Daten umziehen</h3>
-                    <p data-i18n="services.card3_text">Alte Excel-Tabellen und Systeme? Kein Problem! Ich bringe all deine Daten sicher und sauber in Salesforce rüber.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
-                </div>
-                <div class="service-card animate-on-scroll">
-                    <div class="service-card-meta">
-                        <span class="service-card-num">04</span>
-                        <span>AUTOMATION</span>
-                    </div>
-                    <div class="service-icon"><img src="images/robot-gold.png" alt="🤖"></div>
-                    <h3 data-i18n="services.card4_title">Automatisierung</h3>
-                    <p data-i18n="services.card4_text">Lass die Technik für dich arbeiten! Automatische Follow-ups, E-Mails und Workflows und somit mehr Zeit für die wichtigen Dinge.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
-                </div>
-                <div class="service-card animate-on-scroll">
-                    <div class="service-card-meta">
-                        <span class="service-card-num">05</span>
-                        <span>INSIGHTS</span>
-                    </div>
-                    <div class="service-icon"><img src="images/chart-gold.png" alt="📊"></div>
-                    <h3 data-i18n="services.card5_title">Dashboards & Reports</h3>
-                    <p data-i18n="services.card5_text">Endlich verstehen, was läuft! Einfache Dashboards zeigen dir, wo ihr steht und wo es hingeht.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
-                </div>
-                <div class="service-card animate-on-scroll">
-                    <div class="service-card-meta">
-                        <span class="service-card-num">06</span>
-                        <span>ENABLEMENT</span>
+                        <span>LANDINGPAGES</span>
                     </div>
                     <div class="service-icon"><img src="images/target-gold.png" alt="🎯"></div>
-                    <h3 data-i18n="services.card6_title">Training für dein Team</h3>
-                    <p data-i18n="services.card6_text">Dein Team lernt Salesforce lieben! Praktische Schulungen, die wirklich Mehrwert bieten.</p>
-                    <div class="service-card-arrow">↗ Anfragen</div>
+                    <h3 data-i18n="services.card1_title">High-Converting Landingpages</h3>
+                    <p data-i18n="services.card1_text">Schnelle, klar strukturierte Landingpages für Produkte, Kampagnen
+                        oder Services, die Besucher gezielt in Anfragen verwandeln.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card-meta">
+                        <span>WEB DEVELOPMENT</span>
+                    </div>
+                    <div class="service-icon"><img src="images/lightning-gear.png" alt="⚡"></div>
+                    <h3 data-i18n="services.card2_title">Moderne Websites &amp; One-Pager</h3>
+                    <p data-i18n="services.card2_text">Individuelle Unternehmenswebsites mit starkem Design, sauberem
+                        Code und Top-Performance auf Desktop und Smartphone.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card-meta">
+                        <span>WEB &amp; CRM INTEGRATION</span>
+                    </div>
+                    <div class="service-icon"><img src="images/box-gold.png" alt="📦"></div>
+                    <h3 data-i18n="services.card3_title">Website- &amp; CRM-Anbindung</h3>
+                    <p data-i18n="services.card3_text">Kontaktformulare, Lead-Erfassung und Buchungen direkt mit
+                        Salesforce oder deinen bestehenden Tools verbinden – nahtlos automatisiert.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card-meta">
+                        <span>SALESFORCE SETUP</span>
+                    </div>
+                    <div class="service-icon"><img src="images/rocket-gold.png" alt="🚀"></div>
+                    <h3 data-i18n="services.card4_title">Salesforce Setup &amp; Migration</h3>
+                    <p data-i18n="services.card4_text">Dein Salesforce startklar machen – inklusive sauberem Datenumzug
+                        aus Excel &amp; Altsystemen, perfekt abgestimmt auf dein Team.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card-meta">
+                        <span>CUSTOM CODE &amp; FLOWS</span>
+                    </div>
+                    <div class="service-icon"><img src="images/robot-gold.png" alt="🤖"></div>
+                    <h3 data-i18n="services.card5_title">Automatisierung &amp; Custom Features</h3>
+                    <p data-i18n="services.card5_text">Massgeschneiderte Apps, Flows und automatische Workflows – lass
+                        die Technik für dich arbeiten und gewinne Zeit für das Wesentliche.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-card-meta">
+                        <span>INSIGHTS &amp; ENABLEMENT</span>
+                    </div>
+                    <div class="service-icon"><img src="images/chart-gold.png" alt="📊"></div>
+                    <h3 data-i18n="services.card6_title">Dashboards &amp; Team-Training</h3>
+                    <p data-i18n="services.card6_text">Klare Kennzahlen statt Blindflug – kombiniert mit praxisnahen
+                        Schulungen, damit dein Team Salesforce wirklich liebt.</p>
+                    <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 3: PROJECTS -->
+    <!-- PROJECTS -->
     <section id="projects" class="projects parallax-section">
         <div class="parallax-bg-shape shape-3" data-parallax-speed="-0.1"></div>
         <div class="container">
             <div class="section-header-editorial" data-parallax-speed="0.08">
                 <div class="editorial-meta">
-                    <span class="editorial-counter">03</span>
                     <span class="editorial-category">Profile / Case Studies</span>
-                    <span class="editorial-year">2025</span>
+                    <span class="editorial-year">2027</span>
                 </div>
                 <h2 class="section-title" data-i18n="projects.title">Projekte aus der Praxis</h2>
                 <p class="projects-intro" data-i18n="projects.intro">
-                    Jedes Unternehmen ist einzigartig, mit eigenen Prozessen, Systemen und Zielen. Genau das macht jedes
-                    Projekt spannend. Hier ein Einblick, wie ich Teams dabei unterstützt habe, Salesforce nicht nur
-                    einzuführen, sondern zum Herzstück ihres Erfolgs zu machen. Von der ersten Idee bis zum laufenden
-                    Betrieb.
+                    Jedes Unternehmen ist einzigartig, mit eigenen Zielen, Marken und Prozessen. Genau das macht jedes
+                    Projekt spannend. Hier ein Einblick in ausgewählte Praxisprojekte aus den Bereichen Web,
+                    Automatisierung und Salesforce – von der ersten Idee bis zum laufenden Betrieb.
                 </p>
             </div>
             <div class="projects-grid">
                 <article class="project-card animate-on-scroll">
                     <div class="service-card-meta">
-                        <span class="service-card-num">01</span>
                         <span>SERVICE CLOUD</span>
                     </div>
                     <div class="project-icon"><img src="images/phone-gold.png" alt="🏦"></div>
                     <h3 data-i18n="projects.card1_title">Service Cloud inklusive Anbindung von Voicebot</h3>
-                    <p data-i18n="projects.card1_text">Gemeinsam haben wir den gesamten Kundensupport zentralisiert, manuelle Aufgaben automatisiert und Transparenz durch aussagekräftige Berichte geschaffen.</p>
+                    <p data-i18n="projects.card1_text">Gemeinsam haben wir den gesamten Kundensupport zentralisiert,
+                        manuelle Aufgaben automatisiert und Transparenz durch aussagekräftige Berichte geschaffen.</p>
                     <ul class="project-highlights">
-                        <li data-i18n="projects.card1_li1">40% kürzere Erstellungszeit dank schlanker Case-Erstellung</li>
-                        <li data-i18n="projects.card1_li2">Self-Service Knowledge Base, die das Support-Team spürbar entlastet</li>
-                        <li data-i18n="projects.card1_li3">Voicebot-Integration, die häufige Fragen blitzschnell beantwortet.</li>
+                        <li data-i18n="projects.card1_li1">40% kürzere Erstellungszeit dank schlanker Case-Erstellung
+                        </li>
+                        <li data-i18n="projects.card1_li2">Self-Service Knowledge Base, die das Support-Team spürbar
+                            entlastet</li>
+                        <li data-i18n="projects.card1_li3">Voicebot-Integration, die häufige Fragen blitzschnell
+                            beantwortet.</li>
                     </ul>
                 </article>
 
                 <article class="project-card animate-on-scroll">
                     <div class="service-card-meta">
-                        <span class="service-card-num">02</span>
                         <span>LIGHTNING MIGRATION</span>
                     </div>
                     <div class="project-icon"><img src="images/ship-gold.png" alt="🚢"></div>
                     <h3 data-i18n="projects.card2_title">Migration von Salesforce Classic zu Lightning</h3>
-                    <p data-i18n="projects.card2_text">Die komplette Salesforce-Umgebung wurde modernisiert. Objekte, Workflows und individueller Code wurden auf Lightning migriert.</p>
+                    <p data-i18n="projects.card2_text">Die komplette Salesforce-Umgebung wurde modernisiert. Objekte,
+                        Workflows und individueller Code wurden auf Lightning migriert.</p>
                     <ul class="project-highlights">
-                        <li data-i18n="projects.card2_li1">Modernisierung flexibler Lightning-Architektur für zukünftige Erweiterungen</li>
+                        <li data-i18n="projects.card2_li1">Modernisierung flexibler Lightning-Architektur für zukünftige
+                            Erweiterungen</li>
                         <li data-i18n="projects.card2_li2">Intuitive Lightning Pages für schnellere Navigation</li>
                         <li data-i18n="projects.card2_li3">Migration von Apex & Process Builder zu Flows</li>
                     </ul>
@@ -210,12 +216,12 @@
 
                 <article class="project-card animate-on-scroll">
                     <div class="service-card-meta">
-                        <span class="service-card-num">03</span>
                         <span>CONTRACT AUTOMATION</span>
                     </div>
                     <div class="project-icon"><img src="images/document-gold.png" alt="📝"></div>
                     <h3 data-i18n="projects.card3_title">Automatisierung der Vertragserstellung</h3>
-                    <p data-i18n="projects.card3_text">Die gesamte Vertragserstellung wurde automatisiert. Verträge werden jetzt direkt aus Salesforce generiert, geprüft und versendet.</p>
+                    <p data-i18n="projects.card3_text">Die gesamte Vertragserstellung wurde automatisiert. Verträge
+                        werden jetzt direkt aus Salesforce generiert, geprüft und versendet.</p>
                     <ul class="project-highlights">
                         <li data-i18n="projects.card3_li1">90 % Zeitersparnis bei der Vertragserstellung</li>
                         <li data-i18n="projects.card3_li2">Automatische Anpassung an kantonale Anforderungen</li>
@@ -226,93 +232,98 @@
         </div>
     </section>
 
-    <!-- SECTION 4: SKILLS -->
+    <!-- SKILLS -->
     <section id="skills" class="skills parallax-section">
         <div class="container">
             <div class="section-header-editorial" data-parallax-speed="0.05">
                 <div class="editorial-meta">
-                    <span class="editorial-counter">04</span>
                     <span class="editorial-category">Profile / Core Capabilities</span>
-                    <span class="editorial-year">2025</span>
+                    <span class="editorial-year">2027</span>
                 </div>
             </div>
             <div class="skills-content">
                 <div class="skills-text animate-on-scroll" data-parallax-speed="-0.04">
                     <h2 data-i18n="skills.title">Warum mit mir arbeiten?</h2>
-                    <p data-i18n="skills.text1">Seit 2016 dreht sich bei mir alles um Salesforce. Ohne Buzzwords, dafür mit einem klaren Verständnis für die Herausforderungen deiner Customer Service Mitarbeiter.</p>
-                    <p data-i18n="skills.text2">Ich begleite dich von der ersten Idee bis zum Go-live. Und danach auch. Denn ein CRM entfaltet erst dann seinen echten Wert, wenn die Menschen damit gerne, simpel und sicher arbeiten.</p>
+                    <p data-i18n="skills.text1">Ich entwickle moderne Websites und Landingpages, die nicht nur gut
+                        aussehen, sondern klar strukturieren und konvertieren – ohne Buzzwords, dafür mit einem scharfen
+                        Blick für Design, Tempo und Nutzerfreundlichkeit.</p>
+                    <p data-i18n="skills.text2">Dazu bringe ich seit 2016 tiefes Salesforce-Know-how mit. So bekommst du
+                        bei Bedarf nicht nur deinen digitalen Auftritt, sondern auch die passenden CRM-Prozesse dahinter
+                        – alles aus einer Hand, von der ersten Idee bis zum Go-live.</p>
                 </div>
                 <div class="skills-grid" data-parallax-speed="0.06">
                     <div class="skill-item animate-on-scroll">
                         <div class="skill-header">
-                            <h4 data-i18n="skills.skill1_title">Administration</h4>
+                            <h4 data-i18n="skills.skill1_title">Websites &amp; Landingpages</h4>
                         </div>
-                        <div class="skill-bar"><div class="skill-progress"></div></div>
-                        <div class="skill-description" data-i18n="skills.skill1_desc">Effiziente Einrichtung, Benutzerverwaltung und laufende Pflege deiner Salesforce-Umgebung.</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <div class="skill-description" data-i18n="skills.skill1_desc">Moderne, responsive Websites und
+                            konversionsstarke Landingpages mit sauberem Code, schnellen Ladezeiten und klarer Struktur.
+                        </div>
                     </div>
                     <div class="skill-item animate-on-scroll">
                         <div class="skill-header">
-                            <h4 data-i18n="skills.skill2_title">Architektur</h4>
+                            <h4 data-i18n="skills.skill2_title">UI/UX &amp; Web-Performance</h4>
                         </div>
-                        <div class="skill-bar"><div class="skill-progress"></div></div>
-                        <div class="skill-description" data-i18n="skills.skill2_desc">Skalierbare Systemarchitektur mit Fokus auf Performance, Sicherheit und Erweiterbarkeit.</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <div class="skill-description" data-i18n="skills.skill2_desc">Durchdachtes Design, mobile
+                            Optimierung, SEO-Grundlagen und direkte Anbindung an Formulare oder CRM-Systeme.</div>
                     </div>
                     <div class="skill-item animate-on-scroll">
                         <div class="skill-header">
-                            <h4 data-i18n="skills.skill3_title">Process Automation</h4>
+                            <h4 data-i18n="skills.skill3_title">Salesforce Architektur</h4>
                         </div>
-                        <div class="skill-bar"><div class="skill-progress"></div></div>
-                        <div class="skill-description" data-i18n="skills.skill3_desc">Automatisierung deiner Geschäftsprozesse mit Flows, Approval-Prozessen und benutzerdefinierten Logiken.</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <div class="skill-description" data-i18n="skills.skill3_desc">Skalierbare CRM-Architektur mit
+                            Fokus auf Performance, Sicherheit und Erweiterbarkeit.</div>
                     </div>
                     <div class="skill-item animate-on-scroll">
                         <div class="skill-header">
-                            <h4 data-i18n="skills.skill4_title">Data Management</h4>
+                            <h4 data-i18n="skills.skill4_title">Process Automation</h4>
                         </div>
-                        <div class="skill-bar"><div class="skill-progress"></div></div>
-                        <div class="skill-description" data-i18n="skills.skill4_desc">Strukturierte Datenpflege, Migrationskonzepte und saubere Datenmodelle für bessere Insights.</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <div class="skill-description" data-i18n="skills.skill4_desc">Automatisierung deiner
+                            Geschäftsprozesse mit Flows, Approval-Prozessen und benutzerdefinierten Logiken.</div>
+                    </div>
+                    <div class="skill-item animate-on-scroll">
+                        <div class="skill-header">
+                            <h4 data-i18n="skills.skill5_title">Data Management &amp; Admin</h4>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress"></div>
+                        </div>
+                        <div class="skill-description" data-i18n="skills.skill5_desc">Effiziente Einrichtung,
+                            strukturierte Datenpflege, Migrationen und saubere Datenmodelle für bessere Insights.</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 5: BLOG -->
-    <section id="blog" class="blog parallax-section">
-        <div class="container">
-            <div class="section-header-editorial" data-parallax-speed="0.06">
-                <div class="editorial-meta">
-                    <span class="editorial-counter">05</span>
-                    <span class="editorial-category">Journal / Insights & Articles</span>
-                    <span class="editorial-year">2025</span>
-                </div>
-                <h2 class="section-title" data-i18n="blog.title">Blog & Insights</h2>
-                <p class="section-subtitle-editorial" data-i18n="blog.intro">
-                    Einblicke, Tipps und Neuigkeiten rund um Salesforce und Prozessoptimierung.
-                </p>
-            </div>
-
-            <!-- Blog Grid Container -->
-            <div id="blog-grid" class="blog-grid">
-                <noscript>
-                    <p style="text-align:center; color: var(--text-secondary);">Bitte aktivieren Sie JavaScript, um den Blog zu sehen.</p>
-                </noscript>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 6: CONTACT -->
+    <!-- CONTACT -->
     <section id="contact" class="contact parallax-section">
         <div class="container">
             <div class="contact-content animate-on-scroll" data-parallax-speed="-0.04">
                 <div class="editorial-meta" style="justify-content: center; color: rgba(255,255,255,0.7);">
-                    <span class="editorial-counter" style="color: #fff; border-color: rgba(255,255,255,0.3);">06</span>
                     <span>PROFILE / GET IN TOUCH</span>
                 </div>
                 <h2 data-i18n="contact.title">No Coffee - No Talkie</h2>
-                <p data-i18n="contact.text">Hast du Bock auf ein Salesforce, das zu deinem Business passt? Ruf mich an, schreib mir oder lass uns bei einem Kaffee reden. Kostet nix* und bringt dich weiter!</p>
-                <p style="font-size: 0.9rem; font-style: italic; opacity: 0.8; margin-bottom: 32px;" data-i18n="contact.note">*Kaffee geht auf dich</p>
+                <p data-i18n="contact.text">Brauchst du eine moderne Website bzw. Landingpage – oder ein Salesforce, das
+                    zu deinem Business passt? Schreib mir über das Formular oder lass uns bei einem Kaffee reden. Kostet
+                    nix* und bringt dich weiter!</p>
+                <p style="font-size: 0.9rem; font-style: italic; opacity: 0.8; margin-bottom: 32px;"
+                    data-i18n="contact.note">*Kaffee geht auf dich</p>
                 <div class="contact-info">
-                    <a href="https://www.linkedin.com/in/kevingadient/" class="contact-item" target="_blank" rel="noopener">
+                    <a href="https://www.linkedin.com/in/kevingadient/" class="contact-item" target="_blank"
+                        rel="noopener">
                         <span>💼</span>
                         <span>LinkedIn</span>
                     </a>
@@ -320,7 +331,7 @@
 
                 <!-- Spam-Safe Contact Form -->
                 <div class="contact-form-container">
-                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xknkgopz" method="POST">
+                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/mgayzjow" method="POST">
                         <!-- Honeypot anti-spam trap (invisible to humans) -->
                         <div style="display:none !important;" aria-hidden="true">
                             <input type="text" name="_gotcha" id="hp_gotcha" tabindex="-1" autocomplete="off">
@@ -329,28 +340,40 @@
 
                         <div class="form-grid">
                             <div class="form-group">
-                                <input type="text" id="contact-name" name="name" data-i18n="contact.name_ph" placeholder="Dein Name *" required>
+                                <input type="text" id="contact-name" name="name" data-i18n="contact.name_ph"
+                                    placeholder="Dein Name *" required>
                             </div>
                             <div class="form-group">
-                                <input type="email" id="contact-email" name="email" data-i18n="contact.email_ph" placeholder="Deine E-Mail *" required>
+                                <input type="email" id="contact-email" name="email" data-i18n="contact.email_ph"
+                                    placeholder="Deine E-Mail *" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <input type="tel" id="contact-phone" name="phone" data-i18n="contact.phone_ph"
+                                    placeholder="Telefonnummer (optional)">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="contact-subject" name="subject" data-i18n="contact.subject_ph"
+                                    placeholder="Betreff / Firma">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <input type="text" id="contact-subject" name="subject" data-i18n="contact.subject_ph" placeholder="Betreff / Firma">
-                        </div>
-
-                        <div class="form-group">
-                            <textarea id="contact-message" name="message" rows="4" data-i18n="contact.message_ph" placeholder="Deine Nachricht *" required></textarea>
+                            <textarea id="contact-message" name="message" rows="4" data-i18n="contact.message_ph"
+                                placeholder="Deine Nachricht *" required></textarea>
                         </div>
 
                         <!-- Anti-Spam Security Challenge -->
                         <div class="spam-challenge-box">
-                            <label for="spam-answer"><span data-i18n="contact.spam_question">Sicherheitsfrage:</span> <strong id="spam-math-expr">4 + 3 = ?</strong></label>
+                            <label for="spam-answer"><span data-i18n="contact.spam_question">Sicherheitsfrage:</span>
+                                <strong id="spam-math-expr">4 + 3 = ?</strong></label>
                             <input type="number" id="spam-answer" name="spam_answer" placeholder="?" required>
                         </div>
 
-                        <button type="submit" class="btn btn-secondary form-submit-btn" data-i18n="contact.send_btn">↳ Nachricht senden</button>
+                        <button type="submit" class="btn btn-secondary form-submit-btn" data-i18n="contact.send_btn">↳
+                            Nachricht senden</button>
                         <div id="form-status" class="form-status-message"></div>
                     </form>
                 </div>
@@ -361,7 +384,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p data-i18n="footer.text">&copy; 2025 Flowlogic Consulting • Salesforce für dein Service-Team</p>
+            <p data-i18n="footer.text">&copy; 2027 Flowlogic GmbH • Web Development &amp; Salesforce</p>
         </div>
     </footer>
 
@@ -370,13 +393,8 @@
         <span aria-hidden="true">↑</span>
     </button>
 
+    <script src="locales/translations.js"></script>
     <script src="script.js"></script>
-    <script src="blog-loader.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            loadBlogList('blog-grid');
-        });
-    </script>
 </body>
 
 </html>
