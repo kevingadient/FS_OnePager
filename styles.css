@@ -792,6 +792,21 @@ nav {
     gap: 32px;
 }
 
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.project-card-link .service-card-arrow {
+    padding-top: 24px;
+}
+
+.project-card-link:hover .service-card-arrow {
+    gap: 14px;
+    color: var(--text-light);
+}
+
 .project-highlights {
     list-style: none;
     display: flex;
