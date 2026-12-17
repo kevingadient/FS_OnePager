@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDF Merger & Visual Page Organizer</title>
+    <script>
+        if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+            history.replaceState(null, '', location.pathname.slice(0, -'index.html'.length) + location.search + location.hash);
+        }
+    </script>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

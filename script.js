@@ -9,6 +9,18 @@ if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    // On file:// protocol, append index.html to directory links so local preview opens the page
+    if (window.location.protocol === 'file:') {
+        document.querySelectorAll('a[href]').forEach(a => {
+            const href = a.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
+            const [path, hash] = href.split('#');
+            if (path.endsWith('/')) {
+                a.setAttribute('href', `${path}index.html${hash ? '#' + hash : ''}`);
+            }
+        });
+    }
+
     // 1. Mobile Menu Logic
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
