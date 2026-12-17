@@ -2,6 +2,12 @@ const SCRIPT_BASE_URL = document.currentScript
     ? new URL('.', document.currentScript.src)
     : new URL('.', window.location.href);
 
+// Clean /index.html from URLs when hosted over HTTP(S)
+if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/index.html')) {
+    const cleanPath = window.location.pathname.slice(0, -'index.html'.length);
+    history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Menu Logic
     const hamburger = document.querySelector('.hamburger');
