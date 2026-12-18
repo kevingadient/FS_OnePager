@@ -765,9 +765,52 @@ nav {
 }
 
 @media (max-width: 680px) {
+    .services-grid {
+        margin: 0 -32px;
+        padding: 8px 32px 24px;
+        gap: 16px;
+        scroll-padding-left: 32px;
+    }
+
     .services-grid .service-card {
-        flex: 0 0 85%;
-        min-width: 260px;
+        flex: 0 0 74vw;
+        min-width: 235px;
+        max-width: 285px;
+        padding: 28px 22px;
+        border-radius: 26px;
+    }
+
+    .services-grid .service-card-meta {
+        margin-bottom: 16px;
+        font-size: 0.72rem;
+    }
+
+    .services-grid .service-icon {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 16px;
+    }
+
+    .services-grid .service-icon img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .services-grid .service-card h3 {
+        font-size: 1.55rem;
+        margin-bottom: 10px;
+    }
+
+    .services-grid .service-card p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 18px;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
     }
 }
 
