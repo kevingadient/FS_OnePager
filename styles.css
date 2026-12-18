@@ -690,13 +690,8 @@ nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 24px;
+    margin: 0 auto 24px;
     transition: background 0.4s ease, transform 0.4s ease;
-}
-
-.project-icon {
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .service-icon img, .project-icon img {
