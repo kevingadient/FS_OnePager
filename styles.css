@@ -642,7 +642,7 @@ nav {
     line-height: 1.6;
 }
 
-/* Services Grid */
+/* Services Carousel */
 .services {
     background-color: rgba(247, 244, 235, 0.65);
     backdrop-filter: blur(8px);
@@ -650,10 +650,125 @@ nav {
     border-top: 1px solid var(--border-light);
 }
 
+.services-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.services-header-row .section-title {
+    margin-bottom: 0;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.carousel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-medium);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.carousel-btn:hover:not(:disabled) {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.services-carousel-wrapper {
+    position: relative;
+}
+
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 32px;
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 4px 28px;
+    cursor: grab;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.services-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.services-grid.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.services-grid .service-card {
+    flex: 0 0 calc((100% - 56px) / 3);
+    min-width: 320px;
+    scroll-snap-align: start;
+    opacity: 1;
+    transform: none;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: rgba(24, 23, 21, 0.2);
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.carousel-dot.active {
+    width: 28px;
+    background: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+    .services-grid .service-card {
+        flex: 0 0 calc((100% - 28px) / 2);
+        min-width: 290px;
+    }
+}
+
+@media (max-width: 680px) {
+    .services-grid .service-card {
+        flex: 0 0 85%;
+        min-width: 260px;
+    }
 }
 
 .service-card, .project-card {

@@ -128,9 +128,16 @@
                     <span class="editorial-category">Profile / Services</span>
                     <span class="editorial-year">2027</span>
                 </div>
-                <h2 class="section-title" data-i18n="services.title">So kann ich dir helfen</h2>
+                <div class="services-header-row">
+                    <h2 class="section-title" data-i18n="services.title">So kann ich dir helfen</h2>
+                    <div class="carousel-controls" aria-label="Services Carousel Controls">
+                        <button type="button" class="carousel-btn" id="services-prev" aria-label="Vorheriger Service">←</button>
+                        <button type="button" class="carousel-btn" id="services-next" aria-label="Nächster Service">→</button>
+                    </div>
+                </div>
             </div>
-            <div class="services-grid">
+            <div class="services-carousel-wrapper">
+                <div class="services-grid" id="services-carousel" tabindex="0" aria-label="Services">
                 <div class="service-card animate-on-scroll">
                     <div class="service-card-meta">
                         <span>LANDINGPAGES</span>
@@ -185,6 +192,8 @@
                     <p data-i18n="services.card6_text">Klare Kennzahlen statt Blindflug – kombiniert mit praxisnahen Schulungen, damit dein Team Salesforce wirklich liebt.</p>
                     <a href="#contact" class="service-card-arrow" data-i18n="services.cta">↗ Anfragen</a>
                 </div>
+                </div>
+                <div class="carousel-dots" id="services-dots" aria-label="Service Slides"></div>
             </div>
         </div>
     </section>

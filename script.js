@@ -352,4 +352,108 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 8. Services Horizontal Carousel (Arrows, Dots & Drag-to-Scroll)
+    const servicesTrack = document.getElementById('services-carousel');
+    const prevBtn = document.getElementById('services-prev');
+    const nextBtn = document.getElementById('services-next');
+    const dotsContainer = document.getElementById('services-dots');
+
+    if (servicesTrack) {
+        const cards = Array.from(servicesTrack.querySelectorAll('.service-card'));
+        const getStep = () => {
+            if (!cards.length) return 360;
+            const style = window.getComputedStyle(servicesTrack);
+            const gap = parseFloat(style.gap) || 28;
+            return cards[0].offsetWidth + gap;
+        };
+
+        // Build pagination dots
+        const dots = [];
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            cards.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+                dot.addEventListener('click', () => {
+                    servicesTrack.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
+                });
+                dotsContainer.appendChild(dot);
+                dots.push(dot);
+            });
+        }
+
+        const updateCarouselUI = () => {
+            const maxScroll = servicesTrack.scrollWidth - servicesTrack.clientWidth;
+            const currentScroll = servicesTrack.scrollLeft;
+
+            if (prevBtn) prevBtn.disabled = currentScroll <= 4;
+            if (nextBtn) nextBtn.disabled = currentScroll >= maxScroll - 4;
+
+            if (dots.length) {
+                const step = getStep();
+                const activeIdx = maxScroll > 0 && currentScroll >= maxScroll - 4
+                    ? dots.length - 1
+                    : Math.min(dots.length - 1, Math.max(0, Math.round(currentScroll / step)));
+                dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+            }
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                servicesTrack.scrollBy({ left: -getStep(), behavior: 'smooth' });
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                servicesTrack.scrollBy({ left: getStep(), behavior: 'smooth' });
+            });
+        }
+
+        servicesTrack.addEventListener('scroll', () => {
+            requestAnimationFrame(updateCarouselUI);
+        }, { passive: true });
+        window.addEventListener('resize', updateCarouselUI);
+
+        // Mouse drag-to-scroll on desktop
+        let isDown = false;
+        let dragStartX = 0;
+        let dragStartScroll = 0;
+        let moved = false;
+
+        servicesTrack.addEventListener('mousedown', (e) => {
+            if (e.target.closest('a, button')) return;
+            isDown = true;
+            moved = false;
+            dragStartX = e.pageX - servicesTrack.offsetLeft;
+            dragStartScroll = servicesTrack.scrollLeft;
+            servicesTrack.classList.add('is-dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            const x = e.pageX - servicesTrack.offsetLeft;
+            const walk = (x - dragStartX) * 1.2;
+            if (Math.abs(walk) > 4) moved = true;
+            servicesTrack.scrollLeft = dragStartScroll - walk;
+        });
+
+        const stopDrag = () => {
+            if (!isDown) return;
+            isDown = false;
+            servicesTrack.classList.remove('is-dragging');
+        };
+        window.addEventListener('mouseup', stopDrag);
+
+        servicesTrack.addEventListener('click', (e) => {
+            if (moved) {
+                e.preventDefault();
+                moved = false;
+            }
+        }, true);
+
+        updateCarouselUI();
+    }
 });
