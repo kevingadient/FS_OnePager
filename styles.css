@@ -670,7 +670,7 @@ nav {
     box-shadow: var(--shadow-soft);
 }
 
-.service-card:hover, .project-card:hover {
+.project-card:hover {
     background-color: var(--bg-accent-blue);
     color: var(--text-light);
     border-color: transparent;
@@ -690,7 +690,6 @@ nav {
     transition: color 0.4s ease;
 }
 
-.service-card:hover .service-card-meta,
 .project-card:hover .service-card-meta {
     color: rgba(247, 244, 235, 0.7);
 }
@@ -707,7 +706,6 @@ nav {
     transition: background 0.4s ease, transform 0.4s ease;
 }
 
-.service-card:hover .service-icon,
 .project-card:hover .project-icon {
     background: rgba(255, 255, 255, 0.18);
     transform: scale(1.08);
@@ -721,7 +719,6 @@ nav {
     transition: filter 0.4s ease;
 }
 
-.service-card:hover .service-icon img,
 .project-card:hover .project-icon img {
     filter: brightness(0) invert(1);
 }
@@ -734,7 +731,7 @@ nav {
     transition: color 0.4s ease;
 }
 
-.service-card:hover h3, .project-card:hover h3 {
+.project-card:hover h3 {
     color: var(--text-light);
 }
 
@@ -746,7 +743,7 @@ nav {
     transition: color 0.4s ease;
 }
 
-.service-card:hover p, .project-card:hover p {
+.project-card:hover p {
     color: rgba(247, 244, 235, 0.88);
 }
 
@@ -763,11 +760,6 @@ nav {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     transition: gap 0.3s ease, color 0.4s ease;
-}
-
-.service-card:hover .service-card-arrow {
-    gap: 14px;
-    color: var(--text-light);
 }
 
 /* Projects Section */
