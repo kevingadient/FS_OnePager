@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    const interactiveSelectors = 'a, button, .project-card, .blog-card, .skill-item, .sf-logo, .lang-btn';
+    const interactiveSelectors = 'a, button, .blog-card, .skill-item, .sf-logo, .lang-btn';
     addCursorHover(document.querySelectorAll(interactiveSelectors));
 
     // 3. Parallax Scrolling Engine (Scroll-Driven Multi-Layer Motion)
